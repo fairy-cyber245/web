@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>樹上茶飲 Shushang Tea ｜ 老樟樹下的舒心角落</title>
+  <style>
+    /* 1. 全域變數與重設 */
+    :root {
+      --primary-green: #3A5A40;
+      --secondary-gold: #D4A373;
+      --bg-cream: #FAEDCD;
+      --bg-light: #FEFAE0;
+      --text-brown: #283618;
+      --white: #FFFFFF;
+      --font-family: "Noto Serif TC", "PingFang TC", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-light);
+      color: var(--text-brown);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 2. 導覽列 (Header & Nav) */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: var(--primary-green);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--secondary-gold);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* 3. Hero 主視覺區塊 */
+    .hero {
+      background: linear-gradient(rgba(40, 54, 24, 0.65), rgba(40, 54, 24, 0.65)),
+                  url('./images/shushang_tea_homepage_preview.png') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 7.5rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: var(--bg-cream);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--secondary-gold);
+      color: var(--text-brown);
+      padding: 0.8rem 1.8rem;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--bg-cream);
+      transform: translateY(-2px);
+    }
+
+    .cta-btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid var(--secondary-gold);
+    }
+
+    .cta-btn-outline:hover {
+      background-color: var(--secondary-gold);
+      color: var(--text-brown);
+    }
+
+    /* 4. 通用區塊排版 */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--primary-green);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background-color: var(--secondary-gold);
+      margin: 0.5rem auto 0;
+    }
+
+    /* 5. 品牌故事區塊 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .about-content {
+      background-color: var(--bg-cream);
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .about-content h3 {
+      color: var(--primary-green);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pillar-card {
+      background-color: var(--white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary-green);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .pillar-card h3 {
+      color: var(--primary-green);
+      margin-bottom: 0.5rem;
+    }
+
+    /* 折扣計算器 Widget */
+    .calculator-widget {
+      background-color: var(--white);
+      border: 2px dashed var(--secondary-gold);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .calculator-widget h4 {
+      color: var(--primary-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .calc-input-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .calc-input-group input {
+      width: 70px;
+      padding: 0.4rem;
+      border: 1px solid var(--primary-green);
+      border-radius: 4px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .calc-result {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--primary-green);
+    }
+
+    /* 6. 菜單頁籤與卡片 */
+    .menu-filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--white);
+      border: 1px solid var(--primary-green);
+      color: var(--primary-green);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--primary-green);
+      color: var(--white);
+    }
+
+    .menu-highlight-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-banner-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 220px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .menu-banner-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .menu-banner-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .menu-banner-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(40, 54, 24, 0.85));
+      color: var(--white);
+      padding: 1rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-item {
+      background-color: var(--white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: opacity 0.3s, transform 0.2s;
+    }
+
+    .menu-info h3 {
+      font-size: 1.1rem;
+      color: var(--primary-green);
+    }
+
+    .menu-info p {
+      font-size: 0.88rem;
+      color: #555;
+      margin-top: 0.25rem;
+    }
+
+    .menu-price {
+      font-weight: bold;
+      color: var(--secondary-gold);
+      white-space: nowrap;
+    }
+
+    /* 7. 活動體驗 */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .event-card {
+      background-color: var(--bg-cream);
+      border-radius: 8px;
+      border: 1px solid var(--secondary-gold);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .event-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .event-card-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .event-card h3 {
+      color: var(--primary-green);
+      margin-bottom: 0.8rem;
+    }
+
+    .event-card ul {
+      list-style: none;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .event-card li {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* 8. 空間與規範 */
+    .rules-box {
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .rules-list {
+      margin-top: 1rem;
+      padding-left: 1.2rem;
+    }
+
+    .rules-list li {
+      margin-bottom: 0.8rem;
+    }
+
+    /* 9. Modal 彈窗樣式 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 450px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .modal-content h3 {
+      color: var(--primary-green);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--primary-green);
+      color: var(--white);
+      padding: 0.8rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--text-brown);
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      color: var(--primary-green);
+      font-weight: bold;
+      padding: 1.5rem 0;
+    }
+
+    /* 10. 門市資訊與頁尾 */
+    footer {
+      background-color: var(--primary-green);
+      color: var(--white);
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-info h4 {
+      color: var(--secondary-gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.85rem;
+      color: var(--bg-cream);
+    }
+
+    /* 手機端常駐懸浮列 */
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    /* RWD 手機版優化 */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-green);
+        padding: 1.5rem;
+        gap: 1.2rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .about-grid, .menu-highlight-banner {
+        grid-template-columns: 1fr;
+      }
+
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+
+      button, .cta-btn, .filter-btn, nav a {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .menu-filter-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .menu-filter-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        flex-shrink: 0;
+      }
+
+      .modal-content {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        border-radius: 16px 16px 0 0;
+        animation: slideUp 0.3s ease-out;
+      }
+
+      @keyframes slideUp {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+
+      .mobile-bottom-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: #3A5A40;
+        display: flex;
+        justify-content: space-around;
+        padding: 0.6rem 1rem;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+      }
+
+      .mobile-bottom-bar a, .mobile-bottom-bar button {
+        flex: 1;
+        margin: 0 0.3rem;
+        padding: 0.6rem;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      body {
+        padding-bottom: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <div class="logo">樹上茶飲 Shushang Tea</div>
+    <div class="hamburger" id="mobileMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <ul id="navLinks">
+        <li><a href="#about">關於樹上</a></li>
+        <li><a href="#menu">嚴選菜單</a></li>
+        <li><a href="#events">體驗與市集</a></li>
+        <li><a href="#rules">空間須知</a></li>
+        <li><a href="#contact">門市資訊</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero 主視覺區塊 -->
+  <section class="hero">
+    <h1>老樟樹下，讓人放慢腳步的舒心角落</h1>
+    <p>嚴選台灣在地手沖茶與小農手作甜點</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="cta-btn">查看嚴選菜單</a>
+      <button class="cta-btn cta-btn-outline" id="openModalBtn">預約手沖體驗課</button>
+    </div>
+  </section>
+
+  <!-- 品牌故事區塊 -->
+  <section id="about">
+    <h2 class="section-title">回到家鄉，種下一棵屬於大家的舒心樹</h2>
+    
+    <div class="about-grid">
+      <img src="./images/shushang_tea_brewing.png" alt="職人手沖茶側拍" class="about-img">
+      <div class="about-content">
+        <h3>老樟樹下的熱愛與堅持</h3>
+        <p>2024 年，兩位畢業生帶著對茶香的熱愛回到家鄉創立「樹上茶飲」。店名源自店門口一棵陪伴在地三十多年的老樟樹，希望成為讓附近居民與學生隨時能停下腳步、品一杯好茶的舒心角落。</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar-card">
+        <h3>在地職人烘茶</h3>
+        <p>茶葉嚴選採購自台灣在地烘茶業師，每一口都喝得到純粹茶韻。</p>
+      </div>
+      <div class="pillar-card">
+        <h3>小農食材入甜點</h3>
+        <p>甜點使用在地小農的新鮮雞蛋與當季水果製作，給您純粹無負擔的美味。</p>
+      </div>
+      <div class="pillar-card">
+        <h3>自備杯外帶折 10 元</h3>
+        <p>鼓勵綠色永續生活，外帶自備環保杯享 10 元折抵優惠。</p>
+      </div>
+    </div>
+
+    <!-- 自備杯折扣計算器 -->
+    <div class="calculator-widget">
+      <h4>🌱 環保試算：自備杯省多少？</h4>
+      <p>輸入您預計一個月購買的茶飲杯數：</p>
+      <div class="calc-input-group">
+        <input type="number" id="cupsInput" value="5" min="1" max="100">
+        <span>杯 / 月</span>
+      </div>
+      <div class="calc-result">
+        每個月可為口袋省下 <span id="calcResult" style="color: var(--secondary-gold); font-size: 1.4rem;">50</span> 元！
+      </div>
+    </div>
+  </section>
+
+  <!-- 嚴選菜單區塊 -->
+  <section id="menu">
+    <h2 class="section-title">嚴選菜單與特調</h2>
+
+    <!-- 影像特色看板 -->
+    <div class="menu-highlight-banner">
+      <div class="menu-banner-card">
+        <img src="./images/shushang_tea_brewing.png" alt="職人手沖單品茶">
+        <div class="menu-banner-text">
+          <h4>🍵 職人手沖單品系列</h4>
+          <p>嚴選台灣在地業師烘焙茶葉</p>
+        </div>
+      </div>
+      <div class="menu-banner-card">
+        <img src="./images/shushang_tea_dessert.png" alt="小農手作甜點">
+        <div class="menu-banner-text">
+          <h4>🍰 小農食材手作甜點</h4>
+          <p>小農鮮蛋與當季水果現做</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分類切換頁籤 -->
+    <div class="menu-filter-tabs">
+      <button class="filter-btn active" data-filter="all">全部品項</button>
+      <button class="filter-btn" data-filter="handbrew">手沖單品茶</button>
+      <button class="filter-btn" data-filter="classic">經典與特調</button>
+      <button class="filter-btn" data-filter="dessert">小農手作甜點</button>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item" data-category="handbrew">
+        <div class="menu-info">
+          <h3>手沖單品紅茶</h3>
+          <p>依選用茶葉呈現獨立風味，在地業師專業烘焙</p>
+        </div>
+        <div class="menu-price">NT$ 150 - 220</div>
+      </div>
+      <div class="menu-item" data-category="classic">
+        <div class="menu-info">
+          <h3>經典紅茶</h3>
+          <p>溫潤茶體，帶有經典義式奶香風味</p>
+        </div>
+        <div class="menu-price">NT$ 120</div>
+      </div>
+      <div class="menu-item" data-category="classic">
+        <div class="menu-info">
+          <h3>春季桂花烏龍茶</h3>
+          <p>季節限定，盛春桂花香氣結合優雅烏龍茶韻</p>
+        </div>
+        <div class="menu-price">NT$ 160</div>
+      </div>
+      <div class="menu-item" data-category="classic">
+        <div class="menu-info">
+          <h3>夏季鳳梨氣泡綠茶</h3>
+          <p>季節限定，鮮採鳳梨酸甜搭配氣泡綠茶</p>
+        </div>
+        <div class="menu-price">NT$ 160</div>
+      </div>
+      <div class="menu-item" data-category="dessert">
+        <div class="menu-info">
+          <h3>在地鬆餅</h3>
+          <p>使用在地小農雞蛋現點現做，可改蛋奶素</p>
+        </div>
+        <div class="menu-price">NT$ 180</div>
+      </div>
+      <div class="menu-item" data-category="dessert">
+        <div class="menu-info">
+          <h3>戚風蛋糕</h3>
+          <p>蓬鬆綿密，含小農新鮮雞蛋成分</p>
+        </div>
+        <div class="menu-price">NT$ 110</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 體驗與市集區塊 -->
+  <section id="events">
+    <h2 class="section-title">體驗課程與小農市集</h2>
+    <div class="event-grid">
+      <div class="event-card">
+        <img src="./images/shushang_tea_brewing.png" alt="手沖茶葉體驗課" class="event-card-img">
+        <div class="event-card-body">
+          <div>
+            <h3>手沖茶葉體驗課</h3>
+            <p>探索茶香的淬鍊之旅，小班制親手體驗手沖樂趣。</p>
+            <ul>
+              <li><strong>時間頻率：</strong>每月舉辦兩次（隔週週末）</li>
+              <li><strong>費用說明：</strong>每人 NT$ 600（含 100g 精選茶葉帶回家）</li>
+              <li><strong>人數限制：</strong>精緻小班制，每班限定 6 人</li>
+            </ul>
+          </div>
+          <button class="cta-btn" id="openModalBtnCard">立即預約體驗課</button>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="./images/shushang_tea_market.png" alt="老樟樹下小農市集" class="event-card-img">
+        <div class="event-card-body">
+          <div>
+            <h3>老樟樹下小農市集</h3>
+            <p>感受在地土地的豐收與人情味。</p>
+            <ul>
+              <li><strong>舉辦時間：</strong>每月第一個週六 10:00 – 14:00</li>
+              <li><strong>活動地點：</strong>門口三十年老樟樹下</li>
+              <li><strong>市集內容：</strong>在地農特產品與手作好物擺攤</li>
+            </ul>
+          </div>
+          <button class="cta-btn cta-btn-outline" style="color: var(--primary-green); border-color: var(--primary-green);" onclick="alert('感謝關注！請鎖定每月第一個週六到場參加。')">免費入場參觀</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 空間與內用規範 -->
+  <section id="rules">
+    <h2 class="section-title">空間席位與內用規範</h2>
+    <div class="rules-box">
+      <p><strong>席位配置：</strong>室內 20 席（提供插座與免費 Wi-Fi）｜ 戶外樹蔭區 12 席</p>
+      <ul class="rules-list">
+        <li><strong>內用時間：</strong>平日不限時；週六、週日與國定假日每組限時 2 小時。</li>
+        <li><strong>寵物規範：</strong>寵物僅限戶外樹蔭座位區，室內區域暫不開放。</li>
+        <li><strong>訂位說明：</strong>平日可電話預約訂位；週末與假日僅提供現場候位，不接受預約。</li>
+        <li><strong>支付方式：</strong>現場提供現金、信用卡及多元行動支付。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 手沖體驗課線上預約 Modal 彈窗 -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <span class="modal-close" id="closeModalBtn">&times;</span>
+      <h3>預約手沖茶葉體驗課</h3>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="userName">姓名：</label>
+          <input type="text" id="userName" required placeholder="請輸入姓名">
+        </div>
+        <div class="form-group">
+          <label for="userPhone">聯絡電話：</label>
+          <input type="tel" id="userPhone" required placeholder="例如：0912-345678">
+        </div>
+        <div class="form-group">
+          <label for="sessionSelect">預約梯次：</label>
+          <select id="sessionSelect" required>
+            <option value="本月第一場 (週六 14:00-16:00)">本月第一場 (週六 14:00-16:00)</option>
+            <option value="本月第二場 (週六 14:00-16:00)">本月第二場 (週六 14:00-16:00)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="partySize">報名人數（每班限定 6 人）：</label>
+          <input type="number" id="partySize" value="1" min="1" max="6" required>
+        </div>
+        <button type="submit" class="submit-btn">確認提交預約</button>
+      </form>
+      <div class="success-msg" id="modalSuccessMsg">
+        🎉 預約成功！我們已收到您的報名資料，專人將儘速與您聯繫確認。
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾與門市資訊 -->
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="footer-info">
+        <h4>樹上茶飲 Shushang Tea</h4>
+        <p>老樟樹下的舒心茶飲角落，歡迎來坐坐。</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--bg-cream);">
+          週二至週日 10:00 – 19:00（每週一公休）
+        </p>
+      </div>
+      <div class="footer-info">
+        <h4>門市與交通指南</h4>
+        <p>📍 地址：台中市西屯區示意路 100 號</p>
+        <p>📞 電話：04-0000-0000</p>
+        <p>📷 Instagram：@undertree_cafe_demo</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--bg-cream);">
+          🚌 交通：公車站步行 5 分鐘。周邊停車格有限，建議搭乘大眾運輸。
+        </p>
+      </div>
+      <div class="footer-map">
+        <h4>門市位置</h4>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3640.482811411221!2d120.6433282!3d24.1722881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693d8393e15099%3A0xe5a140f7f2b1d31!2sTaichung!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw" 
+          width="100%" 
+          height="180" 
+          style="border:0; border-radius: 8px; margin-top: 0.5rem;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 樹上茶飲 Shushang Tea. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- 手機端常駐懸浮列 -->
+  <div class="mobile-bottom-bar">
+    <a href="tel:0400000000" class="cta-btn cta-btn-outline" style="border-color: #FAEDCD; color: #FAEDCD;">
+      📞 一鍵電話訂位
+    </a>
+    <button class="cta-btn" id="mobileBarModalBtn" style="background-color: #D4A373; color: #283618;">
+      🍵 預約手沖體驗
+    </button>
+  </div>
+
+  <!-- JavaScript 互動邏輯 -->
+  <script>
+    // 1. 手機端漢堡選單切換
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // 2. 菜單分類篩選功能
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        menuItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 3. 自備杯折扣計算器
+    const cupsInput = document.getElementById('cupsInput');
+    const calcResult = document.getElementById('calcResult');
+
+    cupsInput.addEventListener('input', () => {
+      const cups = parseInt(cupsInput.value) || 0;
+      calcResult.textContent = cups * 10;
+    });
+
+    // 4. 手沖體驗課 Modal 預約彈窗
+    const bookingModal = document.getElementById('bookingModal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const openModalBtnCard = document.getElementById('openModalBtnCard');
+    const mobileBarModalBtn = document.getElementById('mobileBarModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const bookingForm = document.getElementById('bookingForm');
+    const modalSuccessMsg = document.getElementById('modalSuccessMsg');
+
+    function openModal() {
+      bookingModal.classList.add('open');
+      bookingForm.style.display = 'block';
+      modalSuccessMsg.style.display = 'none';
+      bookingForm.reset();
+    }
+
+    function closeModal() {
+      bookingModal.classList.remove('open');
+    }
+
+    if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+    if (openModalBtnCard) openModalBtnCard.addEventListener('click', openModal);
+    if (mobileBarModalBtn) mobileBarModalBtn.addEventListener('click', openModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+    window.addEventListener('click', (e) => {
+      if (e.target === bookingModal) {
+        closeModal();
+      }
+    });
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const partySize = parseInt(document.getElementById('partySize').value);
+
+      if (partySize > 6) {
+        alert('小班制體驗單次預約人數最多 6 人，請重新調整人數！');
+        return;
+      }
+
+      bookingForm.style.display = 'none';
+      modalSuccessMsg.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
